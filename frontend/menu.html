@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu - FoodHub</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <header class="page-head">
+    <div class="container">
+      <h1 id="page-title">Our Menu</h1>
+      <p>Freshly cooked every day. Pick your favourites and add them to your cart.</p>
+    </div>
+  </header>
+
+  <main class="container menu-page">
+    <div class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="All" type="button">All</button>
+        <button class="chip" data-cat="Main" type="button">Main</button>
+        <button class="chip" data-cat="Fast Food" type="button">Fast Food</button>
+        <button class="chip" data-cat="Dessert" type="button">Dessert</button>
+        <button class="chip" data-cat="Drinks" type="button">Drinks</button>
+      </div>
+      <input id="search" type="search" placeholder="Search dishes..." autocomplete="off" />
+    </div>
+
+    <p id="result-count" class="muted"></p>
+    <div class="grid" id="menu-list"></div>
+    <p id="no-results" class="empty-state" hidden>No dishes match your search.</p>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="/common.js"></script>
+  <script src="/menu.js"></script>
+</body>
+</html>

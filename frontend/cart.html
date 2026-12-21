@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart &amp; Orders - FoodHub</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <header class="page-head">
+    <div class="container">
+      <h1 id="page-title">Your Cart</h1>
+      <p>Review your items, enter your delivery details and place your order.</p>
+    </div>
+  </header>
+
+  <main class="container cart-page">
+    <div class="cart-layout">
+      <section class="panel">
+        <h2>Items</h2>
+        <div id="cart-list"></div>
+        <div id="cart-empty" class="empty-state" hidden>
+          <p>Your cart is empty.</p>
+          <a class="btn" href="/menu.html">Browse the menu</a>
+        </div>
+      </section>
+
+      <aside class="panel summary">
+        <h2>Order summary</h2>
+        <div class="sum-row"><span>Subtotal</span><span id="cart-subtotal">Rs. 0</span></div>
+        <div class="sum-row"><span>Delivery</span><span id="cart-delivery">Rs. 0</span></div>
+        <div class="sum-row total"><span>Total</span><span id="cart-total">Rs. 0</span></div>
+        <p id="free-hint" class="hint"></p>
+
+        <form id="checkout-form" novalidate>
+          <label for="customer-name">Full name</label>
+          <input id="customer-name" type="text" placeholder="e.g. Ali Khan" autocomplete="off" />
+          <label for="customer-phone">Phone</label>
+          <input id="customer-phone" type="tel" placeholder="e.g. 0300 1234567" autocomplete="off" />
+          <label for="customer-address">Delivery address</label>
+          <textarea id="customer-address" rows="2" placeholder="House, street, area, city"></textarea>
+          <button id="place-order-btn" class="btn btn-lg" type="submit">Place Order</button>
+        </form>
+        <p id="message" class="message" role="status"></p>
+      </aside>
+    </div>
+
+    <section class="orders">
+      <div class="section-head left">
+        <h2>Recent orders</h2>
+        <p>Status updates automatically: Preparing &rarr; On the way &rarr; Delivered.</p>
+      </div>
+      <div id="orders-list" class="orders-list"></div>
+      <p id="orders-empty" class="muted" hidden>No orders yet. Place your first order above!</p>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="/common.js"></script>
+  <script src="/cart.js"></script>
+</body>
+</html>

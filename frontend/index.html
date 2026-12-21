@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodHub - Delicious Food Delivered Hot</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="pill">Fast &middot; Fresh &middot; Free delivery over Rs. 1,500</span>
+        <h1 id="app-title">Delicious food, delivered hot to your door.</h1>
+        <p>From smoky karahi to cheesy pizza and sweet gulab jamun &mdash; order your favourites from FoodHub in just a few clicks.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lg" href="/menu.html" id="order-now">Order Now</a>
+          <a class="btn btn-lg btn-ghost" href="#popular">See popular dishes</a>
+        </div>
+        <div class="stats">
+          <div><strong>30 min</strong><span>Avg. delivery</span></div>
+          <div><strong>4.8 &#9733;</strong><span>Customer rating</span></div>
+          <div><strong>8+</strong><span>Signature dishes</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="blob"></div>
+        <img src="/images/hero.svg" alt="Fresh pizza" />
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Browse by category</h2>
+        <p>Whatever you are craving, we have it.</p>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="popular">
+    <div class="container">
+      <div class="section-head">
+        <h2>Most popular dishes</h2>
+        <p>Top rated by our customers this week.</p>
+      </div>
+      <div class="grid" id="featured-list"></div>
+      <div class="center"><a class="btn btn-ghost" href="/menu.html">View full menu</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Three simple steps to a happy stomach.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span>1</span><h3>Pick your dishes</h3><p>Browse the menu, search or filter by category and add items to your cart.</p></div>
+        <div class="step"><span>2</span><h3>Checkout</h3><p>Enter your name, phone and address. We calculate the total for you.</p></div>
+        <div class="step"><span>3</span><h3>Enjoy your meal</h3><p>Track the status of your order and enjoy fresh, hot food at your door.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="offer">
+        <div>
+          <h2>Free delivery on orders over Rs. 1,500</h2>
+          <p>Order for the whole family and we will bring it to you at no extra charge.</p>
+        </div>
+        <a class="btn btn-light btn-lg" href="/menu.html">Start ordering</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>What our customers say</h2>
+      </div>
+      <div class="reviews">
+        <blockquote><p>The chicken karahi tasted just like home. Arrived hot and on time!</p><cite>Ayesha K., Lahore</cite></blockquote>
+        <blockquote><p>Best biryani in town and the ordering page is super easy to use.</p><cite>Hamza R., Lahore</cite></blockquote>
+        <blockquote><p>Loved the mango lassi and gulab jamun. Will definitely order again.</p><cite>Sana M., Lahore</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="/common.js"></script>
+  <script src="/home.js"></script>
+</body>
+</html>

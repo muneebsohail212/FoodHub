@@ -1,0 +1,14 @@
+{
+  "name": "devops-foodhub",
+  "version": "1.0.0",
+  "description": "FoodHub: online food ordering app (frontend + backend + PostgreSQL) for DevOps lab exam",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}

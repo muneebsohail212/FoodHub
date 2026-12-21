@@ -1,0 +1,11 @@
+# kind = "Kubernetes IN Docker": the cluster nodes are Docker containers
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: foodhub
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080   # NodePort of the frontend service
+        hostPort: 30080        # reachable on this machine's IP: http://<local-ip>:30080
+        listenAddress: "0.0.0.0"
+        protocol: TCP

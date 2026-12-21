@@ -1,0 +1,48 @@
+# FoodHub: frontend (nginx) + backend (Node/Express) + database (PostgreSQL)
+services:
+  db:
+    build: ./database
+    image: ${DOCKERHUB_USER:-foodhub}/foodhub-db:latest
+    container_name: foodhub-db
+    restart: unless-stopped
+    volumes:
+      - foodhub_pgdata:/var/lib/postgresql/data      # data survives container restarts
+    networks: [foodnet]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodie -d foodhubdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: ${DOCKERHUB_USER:-foodhub}/foodhub-backend:latest
+    container_name: foodhub-backend
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: foodie
+      DB_PASSWORD: foodpass
+      DB_NAME: foodhubdb
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [foodnet]
+
+  frontend:
+    build: ./frontend
+    image: ${DOCKERHUB_USER:-foodhub}/foodhub-frontend:latest
+    container_name: foodhub-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on: [backend]
+    networks: [foodnet]
+
+volumes:
+  foodhub_pgdata:
+
+networks:
+  foodnet:

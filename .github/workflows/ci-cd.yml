@@ -1,0 +1,93 @@
+name: FoodHub CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  DOCKERHUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+
+jobs:
+  # ---------- 1. Build + automated tests ----------
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+
+      - name: Build backend (install dependencies)
+        working-directory: backend
+        run: npm install
+
+      - name: Build frontend (syntax-check every script)
+        run: for f in frontend/*.js; do node --check "$f"; done
+
+      - name: Backend unit tests
+        working-directory: backend
+        run: npm test
+
+      - name: Start the stack for Selenium tests
+        run: docker compose up -d --build
+
+      - name: Selenium UI tests (headless Chrome)
+        run: |
+          pip install -r selenium/requirements.txt
+          for i in $(seq 1 30); do curl -sf http://localhost/health && break; sleep 2; done
+          cd selenium && python test_app.py http://localhost --headless
+
+      - name: Upload Selenium screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-screenshots
+          path: selenium/screenshots
+
+      - run: docker compose down -v
+        if: always()
+
+  # ---------- 2. Docker image build + push ----------
+  docker-push:
+    needs: build-and-test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and push the 3 images
+        run: |
+          for svc in frontend backend database; do
+            name=$([ "$svc" = database ] && echo db || echo "$svc")
+            docker build -t $DOCKERHUB_USER/foodhub-$name:latest ./$svc
+            docker push $DOCKERHUB_USER/foodhub-$name:latest
+          done
+
+  # ---------- 3. Deploy to Kubernetes ----------
+  deploy-k8s:
+    needs: docker-push
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a Kubernetes cluster (kind = Kubernetes in Docker)
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: foodhub
+          config: k8s/kind-config.yaml
+      - name: Deploy manifests (images come from Docker Hub)
+        run: |
+          sed -i "s/DOCKERHUB_USER/$DOCKERHUB_USER/g" k8s/foodhub.yaml
+          kubectl apply -f k8s/foodhub.yaml
+          kubectl rollout status deployment/db --timeout=180s
+          kubectl rollout status deployment/backend --timeout=180s
+          kubectl rollout status deployment/frontend --timeout=180s
+      - name: Verify deployment
+        run: |
+          kubectl get pods
+          kubectl get svc
+          for i in $(seq 1 20); do curl -sf http://localhost:30080/health && break; sleep 3; done
+          curl -sf http://localhost:30080/api/menu | head -c 300
