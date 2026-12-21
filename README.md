@@ -1,5 +1,5 @@
 # FoodHub - 3-tier DevOps project (FA23-BSE-212)
-
+Testing automatic CI/CD trigger for Task B2.
 Frontend (nginx) + Backend (Node/Express API) + Database (PostgreSQL), containerized, CI/CD with GitHub Actions, deployed on Kubernetes (kind) and tested with Selenium.
 
 ```
